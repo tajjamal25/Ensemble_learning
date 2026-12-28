@@ -1,44 +1,50 @@
-# Ensemble_learning
 # Ensemble Learning for Multiclass Classification
 
 ## Project Overview
-This project investigates the performance of different optimization algorithms in training neural network models for a multiclass classification task.
 
-The project also applies Soft Voting Ensemble Learning to combine the predictions of multiple models and evaluate whether the ensemble improves classification performance.
+This project applies Ensemble Learning techniques to a multiclass classification problem using the Handwritten Digits dataset.
+
+Three independent Multiclass Support Vector Machine (SVM) models are trained using different Bootstrap samples. Five optimization algorithms are implemented and evaluated to study their effect on model performance.
+
+The predictions of the three models are combined using Soft Voting and Majority Voting.
 
 ## Dataset
-The project uses the **Handwritten Digits Dataset** from Scikit-learn.
 
-- Total Samples: 1,797
-- Number of Features: 64
-- Number of Classes: 10 (Digits 0–9)
-- Image Size: 8 × 8 pixels
-
-## Data Preprocessing
-- Split the dataset into 80% training and 20% testing.
-- Applied Stratified Train-Test Split.
-- Used StandardScaler for feature normalization.
-
-## Neural Network Models
-Three Multi-Layer Perceptron (MLP) architectures were implemented:
-
-1. Small MLP
-2. Deep MLP
-3. Wide MLP
+- **Dataset:** Handwritten Digits Dataset
+- **Source:** Scikit-learn
+- **Number of Samples:** 1,797
+- **Number of Features:** 64
+- **Number of Classes:** 10 (digits 0–9)
 
 ## Optimization Algorithms
-Five optimization methods were investigated:
 
-1. Batch Gradient Descent
+Five separate notebooks implement the following optimization algorithms:
+
+1. Batch Gradient Descent (GD)
 2. Stochastic Gradient Descent (SGD)
 3. Mini-Batch Gradient Descent
 4. RMSProp
 5. Adam
 
-Each optimization method was implemented in a separate notebook.
+## Methodology
+
+The project follows these main steps:
+
+1. Dataset Loading
+2. Dataset Visualization
+3. Data Preprocessing and Standardization
+4. Defining Three Independent Multiclass SVM Models
+5. Creating Bootstrap Samples
+6. Training Models Using Different Optimization Algorithms
+7. Model Evaluation
+8. Confusion Matrix Analysis
+9. Soft Voting Ensemble
+10. Majority Voting Ensemble
+11. Final Model Comparison
 
 ## Evaluation Metrics
-The models were evaluated using:
+
+The models are evaluated using:
 
 - Accuracy
 - Precision
@@ -46,35 +52,40 @@ The models were evaluated using:
 - F1-score
 - Test Loss
 
-Confusion Matrices and Training Loss curves were also generated.
+## Ensemble Methods
 
-## Ensemble Learning
-Soft Voting was applied by averaging the predicted class probabilities of the three trained neural network models.
+**Soft Voting:** Combines the output scores of the three models by averaging their class probabilities and selecting the class with the highest average score.
 
-The class with the highest average probability was selected as the final prediction.
+**Majority Voting:** Combines the predicted classes of the three models and selects the most frequently predicted class.
 
-## Results Summary
+## Results
 
-| Optimization Method | Best Model | Best Accuracy |
+The best ensemble accuracy achieved in each optimization experiment was:
+
+| Optimization Algorithm | Best Ensemble Method | Accuracy |
 |---|---|---:|
-| Batch Gradient Descent | Wide MLP | 90.83% |
-| SGD | Soft Voting Ensemble | 98.61% |
-| Mini-Batch Gradient Descent | Wide MLP | 94.17% |
-| RMSProp | Deep MLP / Wide MLP | 96.11% |
-| Adam | Wide MLP | 83.33% |
+| Batch Gradient Descent | Majority Voting | 94.72% |
+| Stochastic Gradient Descent | Majority Voting | 96.94% |
+| Mini-Batch Gradient Descent | Majority Voting | 98.06% |
+| RMSProp | Majority Voting | 98.06% |
+| Adam | Soft Voting | 97.50% |
 
-## Conclusion
-The experimental results show that the choice of optimization algorithm affects neural network performance.
-
-SGD achieved the highest accuracy of 98.61% using the Soft Voting Ensemble.
-
-The results also demonstrate that combining multiple neural network models can provide competitive classification performance, although the ensemble does not always outperform the best individual model.
+The highest ensemble accuracy was **98.06%**, achieved using Majority Voting with Mini-Batch Gradient Descent and RMSProp.
 
 ## Technologies Used
+
 - Python
 - PyTorch
 - Scikit-learn
 - NumPy
 - Pandas
 - Matplotlib
-- Kaggle Notebooks
+- Jupyter Notebook / Kaggle
+
+## Conclusion
+
+This project demonstrates how different optimization algorithms affect the performance of Multiclass SVM models and how Ensemble Learning can improve classification results.
+
+The experiments show that combining multiple independently trained models using Soft Voting or Majority Voting can achieve better performance than individual models in several experiments.
+
+The highest accuracy achieved was 98.06% using Majority Voting with Mini-Batch Gradient Descent and RMSProp.
